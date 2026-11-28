@@ -1,14 +1,23 @@
 import { z } from "zod";
 
-// WHY: schema lives in one place so a missing/typo'd env var fails loudly with a
-// readable message instead of surfacing as a confusing runtime error later.
+const emptyToUndefined = (val: unknown) =>
+  typeof val === "string" && val.trim() === "" ? undefined : val;
+
+// WHY: schema lives in one place so a missing/typo'd required env var fails loudly,
+// while optional/CLI-only vars (DIRECT_URL, MCP_API_KEY, etc.) tolerate empty strings.
 const envSchema = z.object({
   DATABASE_URL: z.string().url(),
-  DIRECT_URL: z.string().url(),
-  DATABASE_URL_TEST: z.string().url().optional(),
+  DIRECT_URL: z.preprocess(emptyToUndefined, z.string().url().optional()),
+  DATABASE_URL_TEST: z.preprocess(emptyToUndefined, z.string().url().optional()),
   JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
-  NEXT_PUBLIC_APP_URL: z.string().url(),
-  MCP_API_KEY: z.string().min(16, "MCP_API_KEY must be at least 16 characters").optional(),
+  NEXT_PUBLIC_APP_URL: z.preprocess(
+    emptyToUndefined,
+    z.string().url().default("http://localhost:3000"),
+  ),
+  MCP_API_KEY: z.preprocess(
+    emptyToUndefined,
+    z.string().min(16, "MCP_API_KEY must be at least 16 characters").optional(),
+  ),
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
 });
 
