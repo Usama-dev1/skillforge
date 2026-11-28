@@ -13,4 +13,4 @@ Move a feature to `Tested` ONLY after all its unit, integration, and/or E2E test
 - MCP Agent Connector (`/api/v1/mcp`): Streamable HTTP JSON-RPC 2.0 server with timing-safe Bearer auth (`MCP_API_KEY`), rate limiting, and 7 course-authoring tools (`get_authoring_spec`, `list_courses`, `validate_item_markdown`, `create_full_course`, `upsert_item`, `set_course_status`, `delete_course`)
 
 ## Untested
-- *(None — all implemented features are covered by unit, integration, and Playwright E2E tests.)*
+- JavaScript Playground (`/playground`): Sandboxed ES2023 CodeMirror editor, 5 starter snippets, Auto-Run, Ctrl+Enter shortcut, color-coded console with filters & timing (unit tests skipped per user request; production build verified)

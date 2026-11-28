@@ -22,6 +22,13 @@ export function FccNavbar() {
         </Link>
 
         <div className="flex items-center justify-end gap-2">
+          <Link
+            href="/playground"
+            className="hidden items-center gap-1.5 rounded-lg border border-line bg-surface-secondary px-2.5 py-1.5 text-xs font-bold text-ink transition hover:border-gold hover:text-gold md:inline-flex"
+          >
+            <span className="rounded bg-warning/15 px-1 font-mono text-[10px] font-black text-warning">JS</span>
+            Playground
+          </Link>
           <ThemeToggle />
           <NavMenu />
           <NavUserMenu />

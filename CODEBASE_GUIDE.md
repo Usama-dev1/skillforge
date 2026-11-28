@@ -13,7 +13,7 @@ Simple index of all key modules in this repository.
 - `content/curriculum/` — 4 Markdown courses (`responsive-web-design`, `javascript-algorithms`, `css-layout-styling`, `interactive-dom-apis`) with workshops, labs, quizzes, practice drills, diagrams, charts, and worked examples.
 
 ## App Router (`src/app/` — Routing Only)
-- `(public)/` — `/` (landing), `/learn` (curriculum map), `/learn/[course]/[block]/[slug]` (IDE / Quiz / Practice).
+- `(public)/` — `/` (landing), `/learn` (curriculum map), `/learn/[course]/[block]/[slug]` (IDE / Quiz / Practice), `/playground` (sandboxed JS Playground).
 - `(auth)/` — `/login`, `/signup`.
 - `(dashboard)/` — `/tracker` (calendar & streaks), `/profile`, `/settings`.
 - `(admin)/admin/` — `/admin/login`, `/admin`, `/admin/items`, `/admin/mcp`, `/admin/courses/[id]`, `/admin/items/new`, `/admin/items/[id]`.
@@ -27,6 +27,7 @@ Simple index of all key modules in this repository.
 - `admin/` — `adminSchemas.ts`, `markdownSerializer.ts`, `importMarkdownService.ts`, `adminCourseService.ts`, `adminItemService.ts`, `adminStatsService.ts`, `AdminGuard`, `AdminShell` (sidebar), `AdminStatsGrid`, `AdminLoginView`, `AdminDashboardView`, `AdminItemsView`, `CourseFormModal`, `CourseDetailManager`, `ChallengeBuilder` (with sandbox check), `QuizBuilder`, `PracticeBuilder`, `MarkdownSnippetBar`, `ItemStudio` (split-screen).
 - `tracker/` — `trackerStats.ts`, `trackerService.ts`, `useTrackerCalendar.ts`, `StreakStatsRow`, `ActivityHeatmap`, `MonthlyCalendar`, `DayActivityPanel`, `WeeklyAndCourseSummary`, `TrackerDashboard`.
 - `mcp/` — `types.ts`, `mcpSchemas.ts`, `mcpAuth.ts`, `mcpToolDefs.ts`, `mcpResources.ts`, `mcpCourseTool.ts`, `mcpDispatcher.ts`, `McpDocsView.tsx` (Streamable HTTP MCP server at `/api/v1/mcp` + embedded guide at `/admin/mcp`).
+- `playground/` — `types.ts`, `playgroundSnippets.ts`, `jsSandboxHtml.ts`, `useJsPlayground.ts`, `PlaygroundToolbar`, `PlaygroundConsole`, `JsPlaygroundShell` (sandboxed ES2023 JS Playground at `/playground`).
 - `auth/`, `progress/`, `landing/`.
 
 ## Tests (`tests/`)

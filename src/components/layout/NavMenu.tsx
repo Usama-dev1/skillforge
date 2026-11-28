@@ -7,6 +7,7 @@ import { useUiStore } from "@/store/uiStore";
 
 const menuLinks = [
   { href: "/learn", label: "Curriculum" },
+  { href: "/playground", label: "JS Playground" },
   { href: "/tracker", label: "Tracker" },
   { href: "/profile", label: "Profile" },
   { href: "/settings", label: "Settings" },
