@@ -26,7 +26,7 @@ describe("Landing page sections", () => {
   it("renders alumni testimonials", () => {
     render(<TestimonialsSection />);
 
-    expect(screen.getByText(/Here is what our alumni say about Learning Project:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Here is what our alumni say about SkillForge:/i)).toBeInTheDocument();
     expect(screen.getByText("Sarah L.")).toBeInTheDocument();
     expect(screen.getByText("Marcus T.")).toBeInTheDocument();
     expect(screen.getByText("Priya R.")).toBeInTheDocument();

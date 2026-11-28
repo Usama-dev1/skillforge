@@ -110,7 +110,7 @@ export async function dispatchMcpRequest(req: JsonRpcRequest): Promise<JsonRpcRe
       result: {
         protocolVersion: PROTOCOL_VERSION,
         capabilities: { tools: {}, resources: {} },
-        serverInfo: { name: "learning-project-mcp", version: "1.0.0" },
+        serverInfo: { name: "skillforge-mcp", version: "1.0.0" },
         instructions: MCP_SERVER_INSTRUCTIONS,
       },
     };

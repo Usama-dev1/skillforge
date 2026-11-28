@@ -1,6 +1,6 @@
 import type { McpToolDefinition } from "../types";
 
-export const AUTHORING_SPEC_SUMMARY = `# Learning Project — Agent Course Authoring Spec
+export const AUTHORING_SPEC_SUMMARY = `# SkillForge — Agent Course Authoring Spec
 
 ## Strict Rules
 - NEVER mention, create, or promise certificates anywhere.

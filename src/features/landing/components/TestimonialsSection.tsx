@@ -6,7 +6,7 @@ export function TestimonialsSection() {
       <div className="fcc-container-narrow">
         <header className="text-center mb-10">
           <h2 className="text-2xl font-black text-ink">
-            Here is what our alumni say about Learning Project:
+            Here is what our alumni say about SkillForge:
           </h2>
         </header>
 

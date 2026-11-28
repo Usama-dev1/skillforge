@@ -4,7 +4,7 @@ import { readFileSync } from "fs";
 import path from "path";
 import { AUTHORING_SPEC_SUMMARY } from "./mcpToolDefs";
 
-export const MCP_SERVER_INSTRUCTIONS = `You are connected to Learning Project's Course-Authoring MCP Server.
+export const MCP_SERVER_INSTRUCTIONS = `You are connected to SkillForge's Course-Authoring MCP Server.
 
 Recommended workflow for designing and publishing a full course:
 1. Read resource "learning://docs/authoring-guide" or call tool "get_authoring_spec" for exact Markdown rules.

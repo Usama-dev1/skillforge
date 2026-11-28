@@ -18,7 +18,7 @@ export function FccNavbar() {
           href="/"
           className="justify-self-center whitespace-nowrap text-lg font-black tracking-tight text-ink"
         >
-          Learning Project
+          SkillForge
         </Link>
 
         <div className="flex items-center justify-end gap-2">

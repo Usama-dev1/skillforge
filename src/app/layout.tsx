@@ -21,7 +21,7 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Learning Project — Interactive Coding Curriculum",
+  title: "SkillForge — Interactive Coding Curriculum",
   description:
     "Learn HTML, CSS, and JavaScript with Markdown-driven workshops, labs, and quizzes.",
 };

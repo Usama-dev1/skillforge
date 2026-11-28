@@ -26,7 +26,7 @@ describe("dispatchMcpRequest", () => {
   it("handles initialize and tools/list", async () => {
     const init = await dispatchMcpRequest({ jsonrpc: "2.0", id: 1, method: "initialize" });
     expect(init?.result).toMatchObject({
-      serverInfo: { name: "learning-project-mcp" },
+      serverInfo: { name: "skillforge-mcp" },
       capabilities: { tools: {}, resources: {} },
     });
     expect((init?.result as { instructions?: string }).instructions).toContain("create_full_course");

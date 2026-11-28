@@ -20,7 +20,7 @@ export async function GET() {
   return NextResponse.json({
     success: true,
     data: {
-      name: "learning-project-mcp",
+      name: "skillforge-mcp",
       transport: "MCP Streamable HTTP (JSON-RPC 2.0)",
       endpoint: "/api/v1/mcp",
       guidePage: "/admin/mcp",

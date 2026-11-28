@@ -48,7 +48,7 @@ export function AuthForm({ mode }: AuthFormProps) {
     <div className="mx-auto max-w-md py-12 px-4">
       <div className="fcc-card p-6 space-y-5">
         <h1 className="text-2xl font-black text-ink text-center">
-          {mode === "login" ? "Sign in to Learning Project" : "Create your free account"}
+          {mode === "login" ? "Sign in to SkillForge" : "Create your free account"}
         </h1>
 
         {(fieldError || serverError) && (

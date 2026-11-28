@@ -45,7 +45,7 @@ export function AdminDashboardView() {
   async function handleExport() {
     const data = await apiFetch<{ exportedAt: string; courses: unknown[] }>("/api/v1/admin/export");
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: "learning-project-curriculum.json" });
+    const a = Object.assign(document.createElement("a"), { href: url, download: "skillforge-curriculum.json" });
     a.click();
     URL.revokeObjectURL(url);
   }

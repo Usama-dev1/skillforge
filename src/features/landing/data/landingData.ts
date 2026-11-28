@@ -1,4 +1,4 @@
-// Landing page data for the Learning Project homepage.
+// Landing page data for the SkillForge homepage.
 // Kept in one file so marketing copy, alumni profiles, and FAQ content
 // can be edited without touching any component code.
 
@@ -57,7 +57,7 @@ export const alumniTestimonials: AlumniTestimonial[] = [
     id: "t1",
     name: "Sarah L.",
     role: "Frontend Developer at Google",
-    quote: "Learning Project gave me the confidence to land my first dev job in 6 months.",
+    quote: "SkillForge gave me the confidence to land my first dev job in 6 months.",
     imagePlaceholder: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces",
   },
   {
@@ -71,7 +71,7 @@ export const alumniTestimonials: AlumniTestimonial[] = [
     id: "t3",
     name: "Priya R.",
     role: "Data Scientist at Meta",
-    quote: "I went from zero coding experience to a data science role using Learning Project's curriculum.",
+    quote: "I went from zero coding experience to a data science role using SkillForge's curriculum.",
     imagePlaceholder: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces",
   },
 ];

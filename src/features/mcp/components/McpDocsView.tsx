@@ -21,12 +21,12 @@ export function McpDocsView({ configured, endpointUrl, tools, resources, specTex
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const clientConfig = JSON.stringify(
-    { mcpServers: { "learning-project": { url: endpointUrl, headers: { Authorization: "Bearer YOUR_MCP_API_KEY" } } } },
+    { mcpServers: { skillforge: { url: endpointUrl, headers: { Authorization: "Bearer YOUR_MCP_API_KEY" } } } },
     null,
     2,
   );
   const starterPrompt =
-    'Use the "learning-project" MCP server: read resource "learning://docs/authoring-guide" and "learning://docs/markdown-templates", call "list_courses", then design and publish a complete Beginner course on TypeScript Fundamentals with 1 Workshop (3 steps), 1 Lab, 1 Quiz (5 questions), and 1 Practice Drill (code + predict) using "create_full_course".';
+    'Use the "skillforge" MCP server: read resource "learning://docs/authoring-guide" and "learning://docs/markdown-templates", call "list_courses", then design and publish a complete Beginner course on TypeScript Fundamentals with 1 Workshop (3 steps), 1 Lab, 1 Quiz (5 questions), and 1 Practice Drill (code + predict) using "create_full_course".';
 
   async function copyText(key: string, text: string) {
     await navigator.clipboard.writeText(text);

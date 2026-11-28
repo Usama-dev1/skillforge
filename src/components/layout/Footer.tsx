@@ -17,7 +17,7 @@ export function Footer() {
     <footer className="border-t border-line bg-surface-secondary">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
-          <p className="text-lg font-black text-ink">Learning Project</p>
+          <p className="text-lg font-black text-ink">SkillForge</p>
           <p className="mt-3 max-w-md text-sm text-ink-muted">
             Our mission: to help people learn to code for free. We accomplish this by creating
             interactive coding lessons, workshops, labs, and quizzes — all freely available.
@@ -52,7 +52,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line px-4 py-4 text-center text-xs text-ink-muted">
-        Learning Project · Interactive Coding Curriculum
+        SkillForge · Interactive Coding Curriculum
       </div>
     </footer>
   );
