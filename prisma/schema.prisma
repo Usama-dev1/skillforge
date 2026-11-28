@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  user
+  admin
+}
+
+enum ItemType {
+  workshop
+  lab
+  quiz
+  practice
+}
+
+enum ContentStatus {
+  draft
+  published
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(user)
+  theme        String     @default("light")
+  dailyGoal    Int        @default(3)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  progress     Progress[]
+}
+
+model Course {
+  id               String        @id @default(cuid())
+  slug             String        @unique
+  title            String
+  summary          String
+  icon             String        @default("code")
+  difficulty       String        @default("beginner")
+  estimatedMinutes Int           @default(60)
+  order            Int
+  status           ContentStatus @default(published)
+  markdown         String        @default("")
+  blocks           Block[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+model Block {
+  id       String           @id @default(cuid())
+  courseId String
+  course   Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  slug     String
+  title    String
+  summary  String
+  type     ItemType
+  order    Int
+  status   ContentStatus    @default(published)
+  items    CurriculumItem[]
+
+  @@unique([courseId, slug])
+}
+
+model CurriculumItem {
+  id               String        @id @default(cuid())
+  blockId          String
+  block            Block         @relation(fields: [blockId], references: [id], onDelete: Cascade)
+  slug             String
+  title            String
+  type             ItemType
+  order            Int
+  difficulty       String        @default("beginner")
+  estimatedMinutes Int           @default(10)
+  status           ContentStatus @default(published)
+  markdown         String
+
+  @@unique([blockId, slug])
+}
+
+model Progress {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  itemId      String
+  courseSlug  String
+  blockSlug   String
+  itemSlug    String   @default("")
+  itemType    ItemType
+  score       Int?
+  completedAt DateTime @default(now())
+
+  @@unique([userId, itemId])
+  @@index([userId, completedAt])
+}

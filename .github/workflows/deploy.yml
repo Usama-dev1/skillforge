@@ -1,0 +1,43 @@
+name: Deploy to Vercel (CLI)
+
+# WHY: Vercel's native GitHub integration auto-deploys on push to main.
+# Use this manual workflow when you want GitHub Actions to run tests first,
+# build with --prebuilt, and deploy via VERCEL_TOKEN / ORG_ID / PROJECT_ID secrets.
+on:
+  workflow_dispatch:
+
+env:
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    name: Verify & Deploy Production
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm run test:integration
+
+      - name: Install Vercel CLI
+        run: npm install -g vercel@41
+
+      - name: Pull Vercel production env
+        run: vercel pull --yes --environment=production
+
+      - name: Build production artifact
+        run: vercel build --prod
+
+      - name: Deploy prebuilt artifact to production
+        run: vercel deploy --prebuilt --prod

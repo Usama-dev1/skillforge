@@ -1,0 +1,10 @@
+# Project Log
+
+One line per completed feature or milestone (what and why).
+
+- **2026-11-28 — Harness & Planning Setup:** Added `AGENTS.md`, `GEMINI.md`, `opencode.json`, full specs (`docs/`), and tracking docs so OpenCode can build the Next.js freeCodeCamp clone end-to-end with Markdown-driven curriculum and no certificate issuing.
+- **2026-11-28 — Backend Switched to Neon PostgreSQL:** Updated `AGENTS.md`, `docs/PROJECT_PLAN.md`, `docs/TEST_PLAN.md`, and `PROJECT_STATE.md` to use Neon Serverless PostgreSQL + Prisma (`prisma/schema.prisma` and `DATABASE_URL_TEST` test branch) instead of MongoDB/Mongoose.
+- **2026-11-28 — Phase 0 Exit:** Verified all Phase 0 exit checks pass: `npm run typecheck && npm run lint && npm run test:unit && npm run test:integration && npm run build`. Scaffolded base shell, API helpers (`lib/api/*`), `/api/v1/health`, shared UI components (`ui/`, `layout/`, `feedback/`), `uiStore`, `QueryProvider`, and route groups `loading.tsx`/`error.tsx`.
+- **2026-11-28 — Phase 1 Exit:** Verified all Phase 1 checks pass: `npm run typecheck && npm run lint && npm run test:unit && npm run test:integration && npm run build`. Built Homepage clone (`/`) with `src/features/landing/data/landingData.ts`, `HeroSection`, `TestimonialsSection`, `CourseTrackList`, `FaqSection` components, and unit tests in `tests/unit/landing.test.tsx`.
+- **2026-11-29 — Full Platform Upgrade (Chunks 0–6):** Fixed broken tokens, duplicate navbar, and progress wiring; extended Prisma schema & Neon DB with Markdown-backed Courses/Blocks/Items + Admin RBAC CMS (`/admin`); added Markdown textual diagrams, charts, examples, and Practice Drills across 4 courses; upgraded CodeMirror IDE (live preview, viewport switcher, formatter, drafts, mobile tabs), Quizzes (focus mode, shortcuts, retry missed), and Learning Tracker Calendar (`/tracker`).
+- **2026-11-29 — MCP Course-Authoring Server (`/api/v1/mcp`):** Added a zero-dependency Streamable HTTP MCP JSON-RPC 2.0 server (`src/features/mcp/`, `src/app/api/v1/mcp/route.ts`) protected by `MCP_API_KEY` so external AI agents can validate Markdown and publish complete courses directly to Neon PostgreSQL.

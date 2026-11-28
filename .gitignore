@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/.next-qa/
+/.vercel/
+/out/
+
+# production
+/build
+
+# env files (never commit secrets)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts

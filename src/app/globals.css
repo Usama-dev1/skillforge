@@ -1,0 +1,480 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Learning Project — single-file design system
+   --------------------------------------------------------------------------
+   Change the UI from THIS file only. Components use semantic Tailwind classes
+   (bg-surface, text-ink, border-line, ...) that point at the variables below.
+   Switch `data-theme="light"` on <html> to repaint the whole app.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: X-inspired High-Contrast Dimmed Light Theme (default) ---- */
+  --bg-primary: #e8ecf0;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #dde3ea;
+  --bg-elevated: #f8fafc;
+  --text-primary: #0b1014;
+  --text-secondary: #3d4c58;
+  --text-muted: #526370;
+  --border-color: #cfd6de;
+  --border-strong: #aeb9c4;
+  --accent-gold: #0d8bd9;
+  --accent-gold-border: #096fb0;
+  --accent-gold-ink: #ffffff;
+  --accent-blue: #0d8bd9;
+  --accent-blue-strong: #096fb0;
+  --success: #00875a;
+  --success-bg: rgba(0, 135, 90, 0.12);
+  --danger: #d91e2a;
+  --danger-bg: rgba(217, 30, 42, 0.12);
+  --warning: #b45309;
+  --overlay: rgba(11, 16, 20, 0.5);
+  --focus-ring: var(--accent-blue);
+  --editor-bg: #eef2f6;
+
+  /* ---- Typography (X system sans) ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-roboto-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-hero: clamp(2rem, 5.5vw, 3.5rem);
+  --leading-tight: 1.15;
+  --leading-normal: 1.6;
+
+  /* ---- Spacing scale (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* ---- Layout ---- */
+  --page-x: clamp(1rem, 4vw, 1.5rem);
+  --container: 72rem;
+  --container-narrow: 48rem;
+  --container-wide: 80rem;
+  --header-height: 3.5rem;
+  --tap-target: 2.75rem;
+
+  /* ---- Shape & depth ---- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.38);
+
+  /* ---- Motion & layers ---- */
+  --transition-fast: 150ms ease;
+  --transition-base: 220ms ease;
+  --z-header: 40;
+  --z-dropdown: 50;
+  --z-modal: 60;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #000000;
+  --bg-secondary: #16181c;
+  --bg-tertiary: #22262b;
+  --bg-elevated: #16181c;
+  --text-primary: #e7e9ea;
+  --text-secondary: #8b98a5;
+  --text-muted: #8b98a5;
+  --border-color: #2f3336;
+  --border-strong: #474c52;
+  --accent-gold: #1d9bf0;
+  --accent-gold-border: #1a8cd8;
+  --accent-gold-ink: #ffffff;
+  --accent-blue: #1d9bf0;
+  --accent-blue-strong: #1a8cd8;
+  --success: #00ba7c;
+  --success-bg: rgba(0, 186, 124, 0.14);
+  --danger: #f4212e;
+  --danger-bg: rgba(244, 33, 46, 0.14);
+  --warning: #ffd400;
+  --overlay: rgba(91, 112, 131, 0.4);
+  --shadow-sm: 0 1px 2px rgba(255, 255, 255, 0.06);
+  --shadow-md: 0 6px 18px rgba(255, 255, 255, 0.08);
+  --shadow-lg: 0 18px 44px rgba(255, 255, 255, 0.12);
+  --editor-bg: #000000;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+
+  /* WHY: visible focus rings are required for keyboard users on every control. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-blue);
+    color: var(--accent-gold-ink);
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  /* WHY: mobile browsers fire a 300ms double-tap zoom on buttons otherwise. */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  /* Dark scrollbars keep the IDE and long pages visually consistent. */
+  * {
+    scrollbar-color: var(--border-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* ---- Layout ---- */
+  .fcc-container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--page-x);
+  }
+
+  .fcc-container-narrow {
+    width: 100%;
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+    padding-inline: var(--page-x);
+  }
+
+  .fcc-container-wide {
+    width: 100%;
+    max-width: var(--container-wide);
+    margin-inline: auto;
+    padding-inline: var(--page-x);
+  }
+
+  .fcc-section {
+    padding-block: clamp(var(--space-10), 6vw, var(--space-20));
+  }
+
+  /* ---- Surfaces ---- */
+  .fcc-card {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-secondary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .fcc-card-hover {
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .fcc-card-hover:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  /* ---- Buttons (touch friendly: min 44px tall) ---- */
+  .fcc-btn {
+    display: inline-flex;
+    min-height: var(--tap-target);
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-4);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    line-height: 1.2;
+    text-align: center;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast),
+      filter var(--transition-fast);
+    cursor: pointer;
+  }
+
+  .fcc-btn:disabled,
+  .fcc-btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .fcc-btn-primary {
+    border: 2px solid var(--accent-gold-border);
+    background-color: var(--accent-gold);
+    color: var(--accent-gold-ink);
+  }
+
+  .fcc-btn-primary:hover {
+    filter: brightness(0.94);
+  }
+
+  .fcc-btn-secondary {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+
+  .fcc-btn-secondary:hover {
+    background-color: var(--bg-tertiary);
+  }
+
+  .fcc-btn-ghost {
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--text-primary);
+  }
+
+  .fcc-btn-ghost:hover {
+    background-color: var(--bg-tertiary);
+  }
+
+  .fcc-btn-danger {
+    border: 1px solid var(--danger);
+    background-color: transparent;
+    color: var(--danger);
+  }
+
+  .fcc-btn-sm {
+    min-height: 2.25rem;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+  }
+
+  .fcc-btn-lg {
+    min-height: 3rem;
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-base);
+  }
+
+  .fcc-btn-block {
+    width: 100%;
+  }
+
+  /* ---- Form fields ---- */
+  .fcc-label {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .fcc-input {
+    width: 100%;
+    min-height: var(--tap-target);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-secondary);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-base);
+    color: var(--text-primary);
+  }
+
+  .fcc-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .fcc-input:focus-visible {
+    border-color: var(--accent-blue);
+  }
+
+  .fcc-input[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+
+  .fcc-error {
+    margin-top: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--danger);
+  }
+
+  /* ---- Badges & chips ---- */
+  .fcc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-full);
+    padding: 0.15rem var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .fcc-badge-workshop {
+    color: var(--accent-blue);
+  }
+
+  .fcc-badge-lab {
+    color: var(--success);
+  }
+
+  .fcc-badge-quiz {
+    color: var(--accent-gold);
+  }
+
+  /* ---- Links ---- */
+  .fcc-link {
+    color: var(--accent-blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .fcc-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* ---- Markdown / instruction prose ---- */
+  .fcc-prose {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--text-secondary);
+  }
+
+  .fcc-prose h1,
+  .fcc-prose h2,
+  .fcc-prose h3 {
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-2);
+    color: var(--text-primary);
+    font-weight: 900;
+  }
+
+  .fcc-prose p,
+  .fcc-prose ul,
+  .fcc-prose ol {
+    margin-bottom: var(--space-4);
+  }
+
+  .fcc-prose ul {
+    list-style: disc;
+    padding-left: var(--space-5);
+  }
+
+  .fcc-prose ol {
+    list-style: decimal;
+    padding-left: var(--space-5);
+  }
+
+  .fcc-prose code {
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-tertiary);
+    padding: 0.1rem 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    color: var(--text-primary);
+  }
+
+  .fcc-prose pre {
+    margin-bottom: var(--space-4);
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-tertiary);
+    padding: var(--space-3);
+  }
+
+  .fcc-prose pre code {
+    background: none;
+    padding: 0;
+  }
+
+  /* ---- Accessibility helper ---- */
+  .fcc-skip-link {
+    position: absolute;
+    left: var(--space-2);
+    top: -100px;
+    z-index: var(--z-modal);
+    border-radius: var(--radius-sm);
+    background-color: var(--accent-gold);
+    padding: var(--space-2) var(--space-3);
+    font-weight: 700;
+    color: var(--accent-gold-ink);
+  }
+
+  .fcc-skip-link:focus {
+    top: var(--space-2);
+  }
+
+  /* ---- Loading shimmer ---- */
+  .fcc-skeleton {
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-tertiary);
+    animation: fcc-pulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes fcc-pulse {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
