@@ -93,7 +93,11 @@ export function JsPlaygroundShell() {
       <div className={`grid flex-1 grid-cols-1 ${sidebarOpen ? "lg:grid-cols-[280px_minmax(0,1fr)]" : ""}`}>
         {sidebarOpen && (
           <aside className="hidden border-r border-line lg:sticky lg:top-14 lg:block lg:h-[calc(100vh-118px)]">
-            <ConceptSidebar activeId={pg.snippetId} onSelect={pg.selectSnippet} />
+            <ConceptSidebar
+              activeId={pg.snippetId}
+              onSelect={pg.selectSnippet}
+              onCollapseDesktop={() => setSidebarOpen(false)}
+            />
           </aside>
         )}
 

@@ -27,7 +27,7 @@ Simple index of all key modules in this repository.
 - `admin/` — `adminSchemas.ts`, `markdownSerializer.ts`, `importMarkdownService.ts`, `adminCourseService.ts`, `adminItemService.ts`, `adminStatsService.ts`, `AdminGuard`, `AdminShell` (sidebar), `AdminStatsGrid`, `AdminLoginView`, `AdminDashboardView`, `AdminItemsView`, `CourseFormModal`, `CourseDetailManager`, `ChallengeBuilder` (with sandbox check), `QuizBuilder`, `PracticeBuilder`, `MarkdownSnippetBar`, `ItemStudio` (split-screen).
 - `tracker/` — `trackerStats.ts`, `trackerService.ts`, `useTrackerCalendar.ts`, `StreakStatsRow`, `ActivityHeatmap`, `MonthlyCalendar`, `DayActivityPanel`, `WeeklyAndCourseSummary`, `TrackerDashboard`.
 - `mcp/` — `types.ts`, `mcpSchemas.ts`, `mcpAuth.ts`, `mcpToolDefs.ts`, `mcpResources.ts`, `mcpCourseTool.ts`, `mcpDispatcher.ts`, `McpDocsView.tsx` (Streamable HTTP MCP server at `/api/v1/mcp` + embedded guide at `/admin/mcp`).
-- `playground/` — `types.ts`, `snippetsBasics.ts`, `snippetsAdvanced.ts`, `snippetsBrowserPerf.ts`, `playgroundSnippets.ts`, `jsSandboxHtml.ts`, `useJsPlayground.ts`, `ConceptSidebar`, `PlaygroundToolbar`, `PlaygroundConsole`, `JsPlaygroundShell` (22 categorized JS concepts + sidebar at `/playground`).
+- `playground/` — `types.ts`, `snippetsFundamentals.ts`, `snippetsScopeEngine.ts`, `snippetsAsyncEs.ts`, `snippetsBrowserPerf.ts`, `playgroundSnippets.ts`, `jsSandboxHtml.ts`, `useJsPlayground.ts`, `ConceptSidebar` (collapsible + paginated), `PlaygroundToolbar`, `PlaygroundConsole`, `JsPlaygroundShell` (34 ordered JS concepts at `/playground`).
 - `auth/`, `progress/`, `landing/`.
 
 ## Tests (`tests/`)

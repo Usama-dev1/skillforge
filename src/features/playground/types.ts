@@ -9,12 +9,13 @@ export type PlaygroundLogEntry = {
 
 export type ConceptCategory =
   | "Basics"
-  | "Intermediate"
-  | "Advanced"
-  | "DOM & APIs"
+  | "Arrays & Objects"
+  | "Scopes & IIFE"
+  | "Event Loop"
+  | "Async & OOP"
   | "Modern ES"
-  | "Workers"
-  | "Optimization";
+  | "DOM & APIs"
+  | "Workers & Perf";
 
 export type PlaygroundSnippet = {
   id: string;

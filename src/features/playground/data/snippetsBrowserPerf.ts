@@ -55,7 +55,7 @@ console.info("AbortSignal active:", !controller.signal.aborted);
   {
     id: "web-worker-blob",
     title: "Web Worker (Off-Thread Compute)",
-    category: "Workers",
+    category: "Workers & Perf",
     summary: "Run heavy CPU math in a background thread via Blob Worker.",
     code: `// Inline Web Worker using Blob URL (keeps UI thread smooth)
 const workerSrc = \`
@@ -81,7 +81,7 @@ try {
   {
     id: "message-channel",
     title: "MessageChannel Two-Way Ports",
-    category: "Workers",
+    category: "Workers & Perf",
     summary: "Stream structured messages between two isolated ports.",
     code: `// MessageChannel (same messaging primitive used by Workers)
 const channel = new MessageChannel();
@@ -96,7 +96,7 @@ channel.port2.postMessage({ task: "resize-image", width: 800 });
   {
     id: "perf-memoization",
     title: "Memoization & Cache Hit Speedup",
-    category: "Optimization",
+    category: "Workers & Perf",
     summary: "Cache expensive pure function calls for instant repeat lookups.",
     code: `// Generic memoize helper + performance.now() timing
 function memoize(fn) {
@@ -126,7 +126,7 @@ console.log(\`Cold run: \${coldMs}ms | Cached hit: \${warmMs}ms\`);
   {
     id: "perf-debounce-bigo",
     title: "Debounce & O(n) Map Optimization",
-    category: "Optimization",
+    category: "Workers & Perf",
     summary: "Rate-limit rapid events and replace O(n^2) loops with a Map.",
     code: `// Debounce bursts + O(n) Two-Sum lookup
 function debounce(fn, waitMs) {
