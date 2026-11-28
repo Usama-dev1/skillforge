@@ -1,5 +1,4 @@
 import { AdminGuard } from "@/features/admin/components/AdminGuard";
-import { AdminShell } from "@/features/admin/components/AdminShell";
 import { McpDocsView } from "@/features/mcp/components/McpDocsView";
 import { MCP_MARKDOWN_TEMPLATES, MCP_RESOURCES } from "@/features/mcp/services/mcpResources";
 import { AUTHORING_SPEC_SUMMARY, MCP_TOOLS } from "@/features/mcp/services/mcpToolDefs";
@@ -12,16 +11,14 @@ export default function AdminMcpPage() {
 
   return (
     <AdminGuard>
-      <AdminShell>
-        <McpDocsView
-          configured={configured}
-          endpointUrl={`${baseUrl}/api/v1/mcp`}
-          tools={MCP_TOOLS}
-          resources={MCP_RESOURCES}
-          specText={AUTHORING_SPEC_SUMMARY}
-          templatesText={MCP_MARKDOWN_TEMPLATES}
-        />
-      </AdminShell>
+      <McpDocsView
+        configured={configured}
+        endpointUrl={`${baseUrl}/api/v1/mcp`}
+        tools={MCP_TOOLS}
+        resources={MCP_RESOURCES}
+        specText={AUTHORING_SPEC_SUMMARY}
+        templatesText={MCP_MARKDOWN_TEMPLATES}
+      />
     </AdminGuard>
   );
 }
