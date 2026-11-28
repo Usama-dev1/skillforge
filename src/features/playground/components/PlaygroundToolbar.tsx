@@ -1,13 +1,14 @@
 "use client";
 
-import { Check, Copy, Play, RotateCcw, Sparkles, Wand2, WrapText, Zap } from "lucide-react";
+import { Check, Copy, PanelLeft, Play, RotateCcw, Wand2, WrapText, Zap } from "lucide-react";
 import { useState } from "react";
 import { PLAYGROUND_SNIPPETS } from "../data/playgroundSnippets";
 import type { RunState } from "../types";
 
 type Props = {
   snippetId: string;
-  onSelectSnippet: (id: string) => void;
+  sidebarOpen: boolean;
+  onToggleSidebar: () => void;
   runState: RunState;
   durationMs: number | null;
   autoRun: boolean;
@@ -31,7 +32,8 @@ const statusConfig: Record<RunState, { dot: string; label: string }> = {
 
 export function PlaygroundToolbar({
   snippetId,
-  onSelectSnippet,
+  sidebarOpen,
+  onToggleSidebar,
   runState,
   durationMs,
   autoRun,
@@ -47,6 +49,7 @@ export function PlaygroundToolbar({
 }: Props) {
   const [copied, setCopied] = useState(false);
   const status = statusConfig[runState];
+  const activeSnippet = PLAYGROUND_SNIPPETS.find((s) => s.id === snippetId) ?? PLAYGROUND_SNIPPETS[0];
 
   async function handleCopy() {
     await navigator.clipboard.writeText(code);
@@ -56,21 +59,37 @@ export function PlaygroundToolbar({
 
   return (
     <div className="border-b border-line bg-surface-secondary">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-warning/15 font-mono text-sm font-black text-warning ring-1 ring-warning/30">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onToggleSidebar}
+            aria-label="Toggle concepts sidebar"
+            aria-pressed={sidebarOpen}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${
+              sidebarOpen ? "border-gold bg-gold/10 text-gold" : "border-line bg-surface text-ink-muted hover:text-ink"
+            }`}
+          >
+            <PanelLeft className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Concepts ({PLAYGROUND_SNIPPETS.length})</span>
+          </button>
+
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-warning/15 font-mono text-xs font-black text-warning ring-1 ring-warning/30">
             JS
           </span>
+
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-base font-black tracking-tight text-ink">JavaScript Playground</h1>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-bold text-ink-muted">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-sm font-black tracking-tight text-ink sm:text-base">JavaScript Playground</h1>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] font-bold text-ink-muted">
                 <span className={`h-2 w-2 rounded-full ${status.dot}`} />
                 {status.label}
                 {durationMs !== null ? ` · ${durationMs}ms` : ""}
               </span>
             </div>
-            <p className="text-xs text-ink-muted">Sandboxed ES2023 runtime · Press Ctrl+Enter to run</p>
+            <p className="hidden text-xs text-ink-muted sm:block">
+              <span className="font-bold text-link">{activeSnippet.category}</span> · {activeSnippet.title} — {activeSnippet.summary}
+            </p>
           </div>
         </div>
 
@@ -116,31 +135,6 @@ export function PlaygroundToolbar({
           >
             <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" /> Run Code
           </button>
-        </div>
-      </div>
-
-      <div className="border-t border-line/70 bg-surface/60">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-2">
-          <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-ink-muted">
-            <Sparkles className="h-3 w-3 text-gold" aria-hidden="true" /> Practice Snippets:
-          </span>
-          {PLAYGROUND_SNIPPETS.map((snippet) => {
-            const active = snippet.id === snippetId;
-            return (
-              <button
-                key={snippet.id}
-                type="button"
-                onClick={() => onSelectSnippet(snippet.id)}
-                className={`shrink-0 rounded-full border px-3 py-1 text-xs font-bold transition ${
-                  active
-                    ? "border-gold bg-gold text-white shadow-sm"
-                    : "border-line bg-surface text-ink-muted hover:border-link hover:text-ink"
-                }`}
-              >
-                {snippet.title}
-              </button>
-            );
-          })}
         </div>
       </div>
     </div>

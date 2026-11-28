@@ -7,10 +7,20 @@ export type PlaygroundLogEntry = {
   timestamp: string;
 };
 
+export type ConceptCategory =
+  | "Basics"
+  | "Intermediate"
+  | "Advanced"
+  | "DOM & APIs"
+  | "Modern ES"
+  | "Workers"
+  | "Optimization";
+
 export type PlaygroundSnippet = {
   id: string;
   title: string;
-  category: string;
+  category: ConceptCategory;
+  summary: string;
   code: string;
 };
 
