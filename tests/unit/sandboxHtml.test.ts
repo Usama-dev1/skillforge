@@ -32,7 +32,7 @@ describe("buildSandboxHtml", () => {
     const previewDoc = buildSandboxHtml({ "index.html": "<p>Hi</p>" }, [{ text: "T1", code: "assert(true)" }], "preview");
     const testDoc = buildSandboxHtml({ "index.html": "<p>Hi</p>" }, [{ text: "T1", code: "assert(true)" }], "test");
 
-    expect(previewDoc).toContain('if ("preview" !== "test") return;');
+    expect(previewDoc).toContain('if ("preview" === "test")');
     expect(testDoc).toContain("durationMs");
   });
 });

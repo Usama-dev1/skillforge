@@ -44,26 +44,34 @@ export function buildSandboxHtml(
       }
       try {
         ${js}
+        if ("${mode}" === "test") {
+          var tests = ${serializedTests};
+          var results = tests.map(function (t) {
+            var started = performance.now();
+            try {
+              eval(t.code);
+              return { text: t.text, passed: true, durationMs: Math.round(performance.now() - started) };
+            } catch (err) {
+              return {
+                text: t.text,
+                passed: false,
+                error: String(err && err.message ? err.message : err),
+                durationMs: Math.round(performance.now() - started)
+              };
+            }
+          });
+          post({ type: "TEST_RESULTS", results: results });
+        }
       } catch (err) {
         post({ type: "CONSOLE", level: "error", message: String(err && err.message ? err.message : err) });
-      }
-      if ("${mode}" !== "test") return;
-      var tests = ${serializedTests};
-      var results = tests.map(function (t) {
-        var started = performance.now();
-        try {
-          eval(t.code);
-          return { text: t.text, passed: true, durationMs: Math.round(performance.now() - started) };
-        } catch (err) {
-          return {
-            text: t.text,
-            passed: false,
-            error: String(err && err.message ? err.message : err),
-            durationMs: Math.round(performance.now() - started)
-          };
+        if ("${mode}" === "test") {
+          var errMsg = String(err && err.message ? err.message : err);
+          var failResults = (${serializedTests}).map(function (t) {
+            return { text: t.text, passed: false, error: errMsg, durationMs: 0 };
+          });
+          post({ type: "TEST_RESULTS", results: failResults });
         }
-      });
-      post({ type: "TEST_RESULTS", results: results });
+      }
     })();
   </script>
 </body>
