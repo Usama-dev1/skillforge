@@ -81,9 +81,10 @@ export function WorkspaceShell({
             />
           </div>
           <div className={`${mobileTab === "code" ? "hidden" : "block"} h-full overflow-hidden lg:block`}>
-            {rightPane === "preview" ? (
+            <div className={rightPane === "preview" ? "h-full" : "hidden"}>
               <PreviewFrame srcDoc={runner.srcDoc} onRefresh={runner.runPreview} />
-            ) : (
+            </div>
+            {rightPane === "console" && (
               <ConsolePane logs={runner.consoleLogs} onClear={runner.clearConsole} />
             )}
           </div>
