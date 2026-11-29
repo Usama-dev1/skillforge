@@ -75,14 +75,14 @@ export function useCodeRunner(challenge: ChallengeItem, courseSlug?: string, blo
 
   const runPreview = useCallback(() => {
     setConsoleLogs([]);
-    setSrcDoc(buildSandboxHtml(files, [], "preview"));
+    setSrcDoc(`${buildSandboxHtml(files, [], "preview")}\n<!-- run:${Date.now()} -->`);
   }, [files]);
 
   const runTests = useCallback(() => {
     clearRunTimeout();
     setConsoleLogs([]);
     setIsRunning(true);
-    setSrcDoc(buildSandboxHtml(files, challenge.tests, "test"));
+    setSrcDoc(`${buildSandboxHtml(files, challenge.tests, "test")}\n<!-- run:${Date.now()} -->`);
     timeoutRef.current = setTimeout(() => {
       setIsRunning(false);
       setSrcDoc("");
